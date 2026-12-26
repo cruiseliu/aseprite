@@ -8,16 +8,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest]
-        build_type: [RelWithDebInfo]
-        ui: [gui]
+        build_type: [Release]
+        ui: [cli]
         scripting: [lua]
-        exclude:
-          - build_type: Debug
-            ui: gui
-          - build_type: RelWithDebInfo
-            ui: cli
-          - build_type: RelWithDebInfo
-            scripting: noscripts
     steps:
     - uses: actions/checkout@v7
       with:
@@ -104,5 +97,5 @@ jobs:
     - name: Upload
       uses: actions/upload-artifact@v7
       with:
-        name: gui-build
+        name: cli-build
         path: build/bin/**
